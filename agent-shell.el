@@ -96,7 +96,6 @@
 (require 'agent-shell-mistral)
 (require 'agent-shell-omp)
 (require 'agent-shell-openai)
-(require 'agent-shell-openclaw)
 (require 'agent-shell-opencode)
 (require 'agent-shell-pi)
 (require 'agent-shell-project)
@@ -202,8 +201,8 @@ and eventually thoughts) rendered under one collapsible header.
 
 Individual members still follow `agent-shell-tool-use-expand-by-default'."
   :type '(choice (const :tag "Never (collapsed)" nil)
-                 (const :tag "Always (expanded)" t)
-                 (const :tag "While the agent is working in it" latest))
+          (const :tag "Always (expanded)" t)
+          (const :tag "While the agent is working in it" latest))
   :group 'agent-shell)
 
 (defun agent-shell--activity-group-initial-expanded-p ()
@@ -797,8 +796,8 @@ Can be one of:
  \\='text: Display simple text-only header.
  nil: Display no header."
   :type '(choice (const :tag "Graphical" graphical)
-                 (const :tag "Text only" text)
-                 (const :tag "No header" nil))
+          (const :tag "Text only" text)
+          (const :tag "No header" nil))
   :group 'agent-shell)
 
 (defcustom agent-shell-show-session-id nil
@@ -834,13 +833,13 @@ every heartbeat tick, so keep it cheap.  For example, to show
   (lambda ()
     (if (agent-shell-session-id) \"(busy)\" \"(connecting)\"))"
   :type '(choice (const :tag "Circle (blinks)" circle)
-                 (const :tag "Wave (pulses up and down)" wave)
-                 (const :tag "Dots Block (circular spin)" dots-block)
-                 (const :tag "Dots Round (circular spin)" dots-round)
-                 (const :tag "Wide (horizontal blocks)" wide)
-                 (string :tag "Static text")
-                 (repeat :tag "Custom frames" string)
-                 (function :tag "Function"))
+          (const :tag "Wave (pulses up and down)" wave)
+          (const :tag "Dots Block (circular spin)" dots-block)
+          (const :tag "Dots Round (circular spin)" dots-round)
+          (const :tag "Wide (horizontal blocks)" wide)
+          (string :tag "Static text")
+          (repeat :tag "Custom frames" string)
+          (function :tag "Function"))
   :group 'agent-shell)
 
 (defcustom agent-shell-inhibit-system-sleep t
@@ -950,9 +949,9 @@ For example, to name shells after their project, status and title:
 A shell renamed by other means (for example, `rename-buffer') sets
 this to `fixed' buffer-locally, so its name sticks."
   :type '(choice (const :tag "With session title" agent-shell-buffer-name-with-title)
-                 (const :tag "Agent @ project" default)
-                 (const :tag "Kebab case" kebab-case)
-                 (function :tag "Custom format"))
+          (const :tag "Agent @ project" default)
+          (const :tag "Kebab case" kebab-case)
+          (function :tag "Custom format"))
   :group 'agent-shell)
 
 ;;;###autoload
@@ -1082,7 +1081,6 @@ example filtering them.  See `agent-shell-agent-configs'."
         #'agent-shell-kiro-make-config
         #'agent-shell-mistral-make-config
         #'agent-shell-omp-make-agent-config
-        #'agent-shell-openclaw-make-agent-config
         #'agent-shell-opencode-make-agent-config
         #'agent-shell-pi-make-agent-config
         #'agent-shell-qoder-make-agent-config
@@ -1118,9 +1116,9 @@ backwards compatibility.
 
 See `agent-shell-*-make-*-config' for details."
   :type '(choice (function :tag "Function returning configs")
-                 (repeat :tag "List of configs"
-                         (choice function
-                                 (alist :key-type symbol :value-type sexp))))
+          (repeat :tag "List of configs"
+                  (choice function
+                          (alist :key-type symbol :value-type sexp))))
   :group 'agent-shell)
 
 (defun agent-shell--resolved-agent-configs ()
@@ -1155,36 +1153,35 @@ wrap the identifier in a cons cell:
 The equivalent `(auto . claude-code)' spells out the unconditional
 behavior explicitly."
   :type '(choice (const :tag "None (prompt each time)" nil)
-                 (const :tag "Antigravity" antigravity)
-                 (const :tag "Auggie" auggie)
-                 (const :tag "Claude Code" claude-code)
-                 (const :tag "CodeBuddy" codebuddy)
-                 (const :tag "Cline" cline)
-                 (const :tag "Codex" codex)
-                 (const :tag "Copilot" copilot)
-                 (const :tag "Cursor" cursor)
-                 (const :tag "DeepSeek" deepseek)
-                 (const :tag "Devin" devin)
-                 (const :tag "Droid" droid)
-                 (const :tag "Gemini CLI" gemini-cli)
-                 (const :tag "Goose" goose)
-                 (const :tag "Grok Build" grok-build)
-                 (const :tag "Hermes" hermes)
-                 (const :tag "Kimi" kimi)
-                 (const :tag "Kiro" kiro)
-                 (const :tag "Mistral" le-chat)
-                 (const :tag "OpenClaw" openclaw)
-                 (const :tag "OpenCode" opencode)
-                 (const :tag "Pi" pi)
-                 (const :tag "Qoder" qoder)
-                 (const :tag "Qwen Code" qwen-code)
-                 (symbol :tag "Custom identifier")
-                 (cons :tag "Preselect in picker (still prompt)"
-                       (const preselect) (symbol :tag "Agent identifier"))
-                 (cons :tag "Use unconditionally (explicit)"
-                       (const auto) (symbol :tag "Agent identifier"))
-                 (alist :tag "Full configuration (legacy)"
-                        :key-type symbol :value-type sexp))
+          (const :tag "Antigravity" antigravity)
+          (const :tag "Auggie" auggie)
+          (const :tag "Claude Code" claude-code)
+          (const :tag "CodeBuddy" codebuddy)
+          (const :tag "Cline" cline)
+          (const :tag "Codex" codex)
+          (const :tag "Copilot" copilot)
+          (const :tag "Cursor" cursor)
+          (const :tag "DeepSeek" deepseek)
+          (const :tag "Devin" devin)
+          (const :tag "Droid" droid)
+          (const :tag "Gemini CLI" gemini-cli)
+          (const :tag "Goose" goose)
+          (const :tag "Grok Build" grok-build)
+          (const :tag "Hermes" hermes)
+          (const :tag "Kimi" kimi)
+          (const :tag "Kiro" kiro)
+          (const :tag "Mistral" le-chat)
+          (const :tag "OpenCode" opencode)
+          (const :tag "Pi" pi)
+          (const :tag "Qoder" qoder)
+          (const :tag "Qwen Code" qwen-code)
+          (symbol :tag "Custom identifier")
+          (cons :tag "Preselect in picker (still prompt)"
+                (const preselect) (symbol :tag "Agent identifier"))
+          (cons :tag "Use unconditionally (explicit)"
+                (const auto) (symbol :tag "Agent identifier"))
+          (alist :tag "Full configuration (legacy)"
+                 :key-type symbol :value-type sexp))
   :group 'agent-shell)
 
 (defcustom agent-shell-session-restore-verbosity 'minimal
@@ -1212,9 +1209,9 @@ doesn't support `session/resume' but does support
 `session/load', restore falls forward to `first-last' so some
 context is shown rather than nothing."
   :type '(choice (const :tag "Title only (minimal)" minimal)
-                 (const :tag "Last response (last)" last)
-                 (const :tag "First prompt + last response (first-last)" first-last)
-                 (const :tag "Full replay" full))
+          (const :tag "Last response (last)" last)
+          (const :tag "First prompt + last response (first-last)" first-last)
+          (const :tag "Full replay" full))
   :group 'agent-shell)
 
 (defcustom agent-shell-session-fork-restore-history nil
@@ -1289,9 +1286,9 @@ For example, to resume the most recent session matching your own
               (cons \\='session-id (map-elt session \\='sessionId))
             \\='latest)))"
   :type '(choice (const :tag "Always start new session" new)
-                 (const :tag "Load latest session" latest)
-                 (const :tag "Prompt for session" prompt)
-                 (function :tag "Decide via function"))
+          (const :tag "Load latest session" latest)
+          (const :tag "Prompt for session" prompt)
+          (function :tag "Decide via function"))
   :set (lambda (sym value)
          (agent-shell--validate-session-strategy value)
          (set-default sym value))
@@ -1319,7 +1316,7 @@ limit.
 A finite value may cause session selection and the `latest' session
 strategy to operate on only a subset of the agent's sessions."
   :type '(choice (const :tag "Retrieve all pages" nil)
-                 (integer :tag "Maximum pages"))
+          (integer :tag "Maximum pages"))
   :set (lambda (symbol value)
          (agent-shell--validate-session-list-page-limit value)
          (set-default symbol value))
@@ -1354,7 +1351,7 @@ For example, to hide the Downloads and temp choices:
                         (memq (cdr choice) \\='(:downloads-shell :temp-shell)))
                       choices)))"
   :type '(choice (const :tag "Offer all choices" nil)
-                 (function :tag "Transform function"))
+          (function :tag "Transform function"))
   :group 'agent-shell)
 
 (defun agent-shell--apply-session-choices (choices)
@@ -1427,7 +1424,7 @@ it gets the last word over decorators packages add there.  The keyword
 argument to `agent-shell-start' takes precedence over this variable
 when both are set."
   :type '(choice (const :tag "None" nil)
-                 function)
+          function)
   :group 'agent-shell)
 
 (defun agent-shell--resolve-config-designator (designator)
@@ -1500,7 +1497,7 @@ advertising the `systemPrompt' session capability.  For example:
 Added after `agent-shell-builtin-system-prompt'.
 An agent config's `:system-prompt' takes precedence over this value."
   :type '(choice (const :tag "None" nil)
-                 string)
+          string)
   :group 'agent-shell)
 
 (defcustom agent-shell-mcp-servers nil
@@ -2500,7 +2497,7 @@ For example, two Claude shells in project \"proj\":
                                                 ""))
                                (cons :last-activity-time (agent-shell-last-activity-time))
                                (cons :location (directory-file-name
-                                                 (abbreviate-file-name default-directory)))))))
+                                                (abbreviate-file-name default-directory)))))))
                    buffers))
          (agent-identifiers (mapcar (lambda (e)
                                       (map-elt e :agent-identifier))
@@ -2646,7 +2643,7 @@ buffers are available or nothing was selected."
                                ;; Flush with the window's right edge.
                                (concat (propertize " " 'display
                                                    `(space :align-to
-                                                           (- right ,(1+ (string-width location)))))
+                                                     (- right ,(1+ (string-width location)))))
                                        (propertize location
                                                    'face 'agent-shell-session-directory))))
                             'agent-shell--icon (map-elt row :icon))
@@ -3437,7 +3434,7 @@ Flow:
                                  ;; that initialization is complete.
                                  (unless comint-last-prompt
                                    (agent-shell--finish-output :config shell-maker--config
-                                                              :success nil)
+                                                               :success nil)
                                    (goto-char (point-max)))
                                  (agent-shell--emit-event :event 'prompt-ready))
                                (agent-shell--handle :command command :shell-buffer shell-buffer))))
@@ -3545,9 +3542,9 @@ maintainer with the payload below:
 "
             agent-name
             (agent-shell-with-work-buffer
-              (insert (json-serialize acp-notification))
-              (json-pretty-print (point-min) (point-max))
-              (buffer-string)))))
+             (insert (json-serialize acp-notification))
+             (json-pretty-print (point-min) (point-max))
+             (buffer-string)))))
 
 (defun agent-shell--make-unhandled-notification-body (acp-notification)
   "Build a fragment body for an ACP-NOTIFICATION we have no handler for.
@@ -3564,9 +3561,9 @@ rather than propertized by hand."
 "
           "[please file a feature request](https://github.com/xenodium/agent-shell/issues/new/choose)"
           (agent-shell-with-work-buffer
-            (insert (json-serialize acp-notification))
-            (json-pretty-print (point-min) (point-max))
-            (buffer-string))))
+           (insert (json-serialize acp-notification))
+           (json-pretty-print (point-min) (point-max))
+           (buffer-string))))
 
 (cl-defun agent-shell--adapt-notification (&key state acp-notification)
   "Return ACP-NOTIFICATION after optional agent-specific adaptation.
@@ -3592,9 +3589,9 @@ pretty-printed JSON inside a json fence."
       (format "```\n%s\n```" value)
     (format "```json\n%s\n```"
             (agent-shell-with-work-buffer
-              (insert (json-encode acp-raw-input))
-              (json-pretty-print-buffer)
-              (buffer-string)))))
+             (insert (json-encode acp-raw-input))
+             (json-pretty-print-buffer)
+             (buffer-string)))))
 
 (defconst agent-shell--activity-group-label "Activity"
   "Neutral placeholder heading for an activity group before it is refreshed.
@@ -3817,7 +3814,7 @@ For example, two diffs for \"a.el\" return (\"a.el\" \"a.el\")."
                     (seq-map (lambda (location) (map-elt location 'path))
                              (map-elt tool-call :locations)))
         (when-let* ((path (agent-shell--raw-input-file-path
-                          (map-elt tool-call :raw-input))))
+                           (map-elt tool-call :raw-input))))
           (list path)))))
 
 (cl-defun agent-shell--activity-group-descriptive-text (&key members thought)
@@ -4053,7 +4050,7 @@ Clears STATE's `:expanded-activity-group'."
              ;; at the buffer end is below it.  Narrow so it closes the
              ;; replayed prompt it belongs to instead.
              (agent-shell--with-buffer-narrowed-to (agent-shell--live-prompt-start)
-               (shell-maker-insert-end-of-prompt-marker))))
+                                                   (shell-maker-insert-end-of-prompt-marker))))
          (cond
           ;; Pending-restore: accumulate notifications during
           ;; session/load and suppress normal rendering.  Once the
@@ -4534,7 +4531,7 @@ Clears STATE's `:expanded-activity-group'."
             :state state
             :on-finished (lambda ()
                            (agent-shell--finish-output :config shell-maker--config
-                                                      :success t)
+                                                       :success t)
                            (agent-shell--prompt-queue-process-next))))
           (acp-logging-enabled
            (agent-shell--update-fragment
@@ -5101,40 +5098,40 @@ DIFF should be a single entry as returned by `agent-shell--make-diff-infos':
           (with-temp-file old-file (insert (map-elt diff :old)))
           (with-temp-file new-file (insert (map-elt diff :new)))
           (agent-shell-with-work-buffer
-            (call-process diff-command nil t nil "-U3" old-file new-file)
-            ;; Remove file header lines with timestamps
-            (goto-char (point-min))
-            (when (looking-at "^---")
-              (delete-region (point) (progn (forward-line 1) (point))))
-            (when (looking-at "^\\+\\+\\+")
-              (delete-region (point) (progn (forward-line 1) (point))))
-            ;; Apply diff syntax highlighting
-            (goto-char (point-min))
-            (while (not (eobp))
-              (let ((line-start (point))
-                    (line-end (line-end-position)))
-                (cond
-                 ;; Removed lines (start with -)
-                 ((looking-at "^-")
-                  (add-text-properties line-start line-end
-                                       '(font-lock-face diff-removed)))
-                 ;; Added lines (start with +)
-                 ((looking-at "^\\+")
-                  (add-text-properties line-start line-end
-                                       '(font-lock-face diff-added)))
-                 ;; Hunk headers (@@)
-                 ((looking-at "^@@")
-                  (add-text-properties line-start line-end
-                                       '(font-lock-face diff-hunk-header))))
-                (forward-line 1)))
-            ;; Tag the whole diff as already-rendered output so the
-            ;; markdown renderer's avoid-ranges include it — context
-            ;; lines like ` # Foo' or ` > Bar' must display verbatim,
-            ;; not as a header / blockquote.  See PR #597.
-            (add-text-properties (point-min) (point-max)
-                                 '(agent-shell-markdown-frozen t
-                                                               rear-nonsticky (agent-shell-markdown-frozen)))
-            (buffer-string)))
+           (call-process diff-command nil t nil "-U3" old-file new-file)
+           ;; Remove file header lines with timestamps
+           (goto-char (point-min))
+           (when (looking-at "^---")
+             (delete-region (point) (progn (forward-line 1) (point))))
+           (when (looking-at "^\\+\\+\\+")
+             (delete-region (point) (progn (forward-line 1) (point))))
+           ;; Apply diff syntax highlighting
+           (goto-char (point-min))
+           (while (not (eobp))
+             (let ((line-start (point))
+                   (line-end (line-end-position)))
+               (cond
+                ;; Removed lines (start with -)
+                ((looking-at "^-")
+                 (add-text-properties line-start line-end
+                                      '(font-lock-face diff-removed)))
+                ;; Added lines (start with +)
+                ((looking-at "^\\+")
+                 (add-text-properties line-start line-end
+                                      '(font-lock-face diff-added)))
+                ;; Hunk headers (@@)
+                ((looking-at "^@@")
+                 (add-text-properties line-start line-end
+                                      '(font-lock-face diff-hunk-header))))
+               (forward-line 1)))
+           ;; Tag the whole diff as already-rendered output so the
+           ;; markdown renderer's avoid-ranges include it — context
+           ;; lines like ` # Foo' or ` > Bar' must display verbatim,
+           ;; not as a header / blockquote.  See PR #597.
+           (add-text-properties (point-min) (point-max)
+                                '(agent-shell-markdown-frozen t
+                                  rear-nonsticky (agent-shell-markdown-frozen)))
+           (buffer-string)))
       (delete-file old-file)
       (delete-file new-file))))
 
@@ -5193,17 +5190,17 @@ returns:
           (with-temp-file old-file (insert (or (map-elt diff :old) "")))
           (with-temp-file new-file (insert (or (map-elt diff :new) "")))
           (agent-shell-with-work-buffer
-            (call-process diff-command nil t nil "-U0" old-file new-file)
-            (goto-char (point-min))
-            (let ((added 0) (removed 0))
-              (while (not (eobp))
-                (cond ((looking-at "^\\+\\+\\+"))
-                      ((looking-at "^---"))
-                      ((looking-at "^\\+") (setq added (1+ added)))
-                      ((looking-at "^-") (setq removed (1+ removed))))
-                (forward-line 1))
-              (list (cons :added added)
-                    (cons :removed removed)))))
+           (call-process diff-command nil t nil "-U0" old-file new-file)
+           (goto-char (point-min))
+           (let ((added 0) (removed 0))
+             (while (not (eobp))
+               (cond ((looking-at "^\\+\\+\\+"))
+                     ((looking-at "^---"))
+                     ((looking-at "^\\+") (setq added (1+ added)))
+                     ((looking-at "^-") (setq removed (1+ removed))))
+               (forward-line 1))
+             (list (cons :added added)
+                   (cons :removed removed)))))
       (delete-file old-file)
       (delete-file new-file))))
 
@@ -5292,7 +5289,7 @@ DIFFS is a list of diff infos as returned by
                    comint-last-prompt
                    (agent-shell--live-input-prompt-p comint-last-prompt))
         (agent-shell--finish-output :config shell-maker--config
-                                   :success t)))))
+                                    :success t)))))
 
 (cl-defun agent-shell--make-bootstrap-failure-handler (&key state shell-buffer failure)
   "Return an ACP failure handler for a step starting SHELL-BUFFER's session.
@@ -5365,10 +5362,10 @@ is word-wrapped to fit — the usable text area is WIDTH - 4 columns
 side)."
   (let* ((lines (if width
                     (agent-shell-with-work-buffer
-                      (insert text)
-                      (let ((fill-column (max 1 (- width 4))))
-                        (fill-region (point-min) (point-max)))
-                      (split-string (buffer-string) "\n"))
+                     (insert text)
+                     (let ((fill-column (max 1 (- width 4))))
+                       (fill-region (point-min) (point-max)))
+                     (split-string (buffer-string) "\n"))
                   (split-string text "\n")))
          (text-width (apply #'max 1 (mapcar #'string-width lines)))
          (inner-width (+ text-width 2))
@@ -5404,9 +5401,9 @@ side)."
                      (interactive)
                      (agent-shell--view-as-error
                       (agent-shell-with-work-buffer
-                        (let ((print-circle t))
-                          (pp raw-message (current-buffer))
-                          (buffer-string))))))))
+                       (let ((print-circle t))
+                         (pp raw-message (current-buffer))
+                         (buffer-string))))))))
 
 (defun agent-shell--view-as-error (text)
   "Display TEXT in a `read-only' error buffer."
@@ -5467,7 +5464,7 @@ Called with one argument, SUBDIR (a string such as \"screenshots\" or
 Directory creation is handled by `agent-shell--dot-subdir', not by this
 function."
   :type '(choice (const :tag "In repo (.agent-shell/)" agent-shell--dot-subdir-in-repo)
-                 (function :tag "Custom function"))
+          (function :tag "Custom function"))
   :group 'agent-shell)
 
 (defun agent-shell--dot-subdir-in-repo (subdir)
@@ -5520,9 +5517,9 @@ For example:
                   ((not (zerop (process-file "git" nil nil nil
                                              "check-ignore" "-q" ".agent-shell"))))
                   (git-dir (with-temp-buffer
-                              (when (zerop (process-file "git" nil t nil
-                                                         "rev-parse" "--git-dir"))
-                                (string-trim (buffer-string)))))
+                             (when (zerop (process-file "git" nil t nil
+                                                        "rev-parse" "--git-dir"))
+                               (string-trim (buffer-string)))))
                   (exclude-file (expand-file-name "info/exclude" git-dir)))
         (make-directory (file-name-directory exclude-file) t)
         (with-temp-buffer
@@ -6001,29 +5998,29 @@ variable (see makunbound)"))
          ;; Captured in the launching buffer, before `default-directory'
          ;; is rebound below and the shell buffer is created.
          (launch-cookie (cond (launch-cookie-p
-                                launch-cookie)
-                               ((not (map-elt config :launch-cookie-maker))
-                                nil)
-                               ;; Launched from a shell (or its viewport) of
-                               ;; the same agent, whose buffer the maker can't
-                               ;; read its cookie from.  A project chosen with
-                               ;; `project-switch-project' outranks that shell.
-                               ((when-let* (((not project-current-directory-override))
-                                            (identifier (map-elt config :identifier))
-                                            (shell-buffer (agent-shell--current-shell)))
-                                  (eq identifier
-                                      (map-elt (agent-shell-get-config shell-buffer)
-                                               :identifier)))
-                                (agent-shell-launch-cookie))
-                               (t
-                                (funcall (map-elt config :launch-cookie-maker)))))
+                               launch-cookie)
+                              ((not (map-elt config :launch-cookie-maker))
+                               nil)
+                              ;; Launched from a shell (or its viewport) of
+                              ;; the same agent, whose buffer the maker can't
+                              ;; read its cookie from.  A project chosen with
+                              ;; `project-switch-project' outranks that shell.
+                              ((when-let* (((not project-current-directory-override))
+                                           (identifier (map-elt config :identifier))
+                                           (shell-buffer (agent-shell--current-shell)))
+                                 (eq identifier
+                                     (map-elt (agent-shell-get-config shell-buffer)
+                                              :identifier)))
+                               (agent-shell-launch-cookie))
+                              (t
+                               (funcall (map-elt config :launch-cookie-maker)))))
          (default-directory (let ((cwd (or cwd
-                                          ;; A project chosen with
-                                          ;; `project-switch-project' outranks
-                                          ;; the shell it was chosen from.
-                                          (if project-current-directory-override
-                                              (agent-shell--new-shell-cwd)
-                                            (agent-shell-cwd)))))
+                                           ;; A project chosen with
+                                           ;; `project-switch-project' outranks
+                                           ;; the shell it was chosen from.
+                                           (if project-current-directory-override
+                                               (agent-shell--new-shell-cwd)
+                                             (agent-shell-cwd)))))
                               ;; `shell-maker-start-v2' would otherwise quietly
                               ;; fall back to "~/" and use that value forever.
                               (unless (file-directory-p cwd)
@@ -6594,71 +6591,71 @@ with GROUP-EXPANDED as the group's initial fold state."
            (saved-mark-active mark-active)
            (saved-window-start (and window (window-start window))))
       (agent-shell--with-buffer-narrowed-to late-prompt-start
-        (shell-maker-with-auto-scroll-edit
-         (when-let* ((range (agent-shell-ui-update-fragment
-                             (agent-shell-ui-make-fragment-model
-                              :namespace-id (or namespace-id
-                                                (map-elt state :request-count))
-                              :block-id block-id
-                              :label-left label-left
-                              :label-right label-right
-                              :body body
-                              :group-id group-id
-                              :group-label group-label
-                              :group-expanded group-expanded)
-                             :navigation navigation
-                             :append append
-                             :create-new create-new
-                             :expanded expanded
-                             :no-undo t))
-                   (padding-start (map-nested-elt range '(:padding :start)))
-                   (padding-end (map-nested-elt range '(:padding :end)))
-                   (block-start (map-nested-elt range '(:block :start)))
-                   (block-end (map-nested-elt range '(:block :end))))
-         (save-restriction
-           ;; TODO: Move this to shell-maker?
-           (let ((inhibit-read-only t))
-             ;; comint relies on field property to
-             ;; derive `comint-next-prompt'.
-             ;; Marking as field output to avoid false positives in
-             ;; `agent-shell-next-item' and `agent-shell-previous-item'.
-             (agent-shell--tag-untagged-output (or padding-start block-start)
-                                               (or padding-end block-end))
-             ;; Same for group header (mark as field output).
-             (when (map-elt range :group-header)
-               (agent-shell--tag-untagged-output
-                (map-nested-elt range '(:group-header :start))
-                (map-nested-elt range '(:group-header :end))))
-             ;; Apply markdown to body.  `inhibit-read-only' must
-             ;; wrap the render call too — chars in the body carry
-             ;; `read-only t' from `agent-shell-ui--insert-fragment',
-             ;; and `agent-shell-markdown' modifies buffer chars
-             ;; (unlike the overlay renderer which only adds overlays).
-             (when-let* ((body-start (map-nested-elt range '(:body :start)))
-                         (body-end (map-nested-elt range '(:body :end))))
-               (narrow-to-region body-start body-end)
-               ;; Skip rendering when body is collapsed; it will be
-               ;; rendered on expand via
-               ;; `agent-shell-ui-post-expand-fragment-at-point-hook'.
-               (unless (agent-shell-ui--body-invisible-p (point-min) (point-max))
-                 (agent-shell--render-markdown))
-               (widen))
-             ;;
-             ;; Note: For now, we're skipping applying markdown
-             ;; on left labels as they currently carry propertized text
-             ;; for statuses (ie. boxed).
-             ;;
-             ;; Apply markdown to right label.
-             (when-let* ((label-right-start (map-nested-elt range '(:label-right :start)))
-                         (label-right-end (map-nested-elt range '(:label-right :end))))
-               (narrow-to-region label-right-start label-right-end)
-               ;; Labels are replaced whole, never appended to, so
-               ;; nothing more is coming.
-               (agent-shell--render-markdown :render-images nil
-                                             :external-renderers nil
-                                             :complete t)
-               (widen))))
-         (run-hook-with-args 'agent-shell-section-functions range))))
+                                            (shell-maker-with-auto-scroll-edit
+                                             (when-let* ((range (agent-shell-ui-update-fragment
+                                                                 (agent-shell-ui-make-fragment-model
+                                                                  :namespace-id (or namespace-id
+                                                                                    (map-elt state :request-count))
+                                                                  :block-id block-id
+                                                                  :label-left label-left
+                                                                  :label-right label-right
+                                                                  :body body
+                                                                  :group-id group-id
+                                                                  :group-label group-label
+                                                                  :group-expanded group-expanded)
+                                                                 :navigation navigation
+                                                                 :append append
+                                                                 :create-new create-new
+                                                                 :expanded expanded
+                                                                 :no-undo t))
+                                                         (padding-start (map-nested-elt range '(:padding :start)))
+                                                         (padding-end (map-nested-elt range '(:padding :end)))
+                                                         (block-start (map-nested-elt range '(:block :start)))
+                                                         (block-end (map-nested-elt range '(:block :end))))
+                                               (save-restriction
+                                                 ;; TODO: Move this to shell-maker?
+                                                 (let ((inhibit-read-only t))
+                                                   ;; comint relies on field property to
+                                                   ;; derive `comint-next-prompt'.
+                                                   ;; Marking as field output to avoid false positives in
+                                                   ;; `agent-shell-next-item' and `agent-shell-previous-item'.
+                                                   (agent-shell--tag-untagged-output (or padding-start block-start)
+                                                                                     (or padding-end block-end))
+                                                   ;; Same for group header (mark as field output).
+                                                   (when (map-elt range :group-header)
+                                                     (agent-shell--tag-untagged-output
+                                                      (map-nested-elt range '(:group-header :start))
+                                                      (map-nested-elt range '(:group-header :end))))
+                                                   ;; Apply markdown to body.  `inhibit-read-only' must
+                                                   ;; wrap the render call too — chars in the body carry
+                                                   ;; `read-only t' from `agent-shell-ui--insert-fragment',
+                                                   ;; and `agent-shell-markdown' modifies buffer chars
+                                                   ;; (unlike the overlay renderer which only adds overlays).
+                                                   (when-let* ((body-start (map-nested-elt range '(:body :start)))
+                                                               (body-end (map-nested-elt range '(:body :end))))
+                                                     (narrow-to-region body-start body-end)
+                                                     ;; Skip rendering when body is collapsed; it will be
+                                                     ;; rendered on expand via
+                                                     ;; `agent-shell-ui-post-expand-fragment-at-point-hook'.
+                                                     (unless (agent-shell-ui--body-invisible-p (point-min) (point-max))
+                                                       (agent-shell--render-markdown))
+                                                     (widen))
+                                                   ;;
+                                                   ;; Note: For now, we're skipping applying markdown
+                                                   ;; on left labels as they currently carry propertized text
+                                                   ;; for statuses (ie. boxed).
+                                                   ;;
+                                                   ;; Apply markdown to right label.
+                                                   (when-let* ((label-right-start (map-nested-elt range '(:label-right :start)))
+                                                               (label-right-end (map-nested-elt range '(:label-right :end))))
+                                                     (narrow-to-region label-right-start label-right-end)
+                                                     ;; Labels are replaced whole, never appended to, so
+                                                     ;; nothing more is coming.
+                                                     (agent-shell--render-markdown :render-images nil
+                                                                                   :external-renderers nil
+                                                                                   :complete t)
+                                                     (widen))))
+                                               (run-hook-with-args 'agent-shell-section-functions range))))
       ;; Late-arrival inserts run under a narrow that ends at
       ;; `comint-last-prompt'.  The auto-scroll branch of
       ;; `shell-maker-with-auto-scroll-edit' goes to the narrowed
@@ -6722,14 +6719,14 @@ which mid-turn is past whatever the user is typing."
             (late-prompt-start (and agent-shell-persistent-prompt-enabled
                                     (agent-shell--live-prompt-start))))
         (agent-shell--with-buffer-narrowed-to late-prompt-start
-      (shell-maker-with-auto-scroll-edit
-       (agent-shell-ui-update-text
-        :namespace-id ns
-        :block-id block-id
-        :text text
-        :append append
-        :create-new create-new
-            :no-undo t)))
+                                              (shell-maker-with-auto-scroll-edit
+                                               (agent-shell-ui-update-text
+                                                :namespace-id ns
+                                                :block-id block-id
+                                                :text text
+                                                :append append
+                                                :create-new create-new
+                                                :no-undo t)))
         ;; The auto-scroll branch above goes to the narrowed `point-max'
         ;; (the prompt's first char), leaving point stranded there once the
         ;; narrowing is dropped.  Put it back at the real end, where the
@@ -6781,9 +6778,9 @@ the character instead."
   (cond
    ((and (agent-shell--editing-list-at-prompt-p)
          (agent-shell--with-live-input-narrowed
-           (agent-shell-list-edit--at-item)))
+          (agent-shell-list-edit--at-item)))
     (agent-shell--with-live-input-narrowed
-      (agent-shell-list-edit-indent-line)))
+     (agent-shell-list-edit-indent-line)))
    ;; Check if at prompt and inserting a character
    ;; (Ignore special keys like TAB/Shift-TAB).
    ((agent-shell--typing-at-prompt-p)
@@ -6813,7 +6810,7 @@ the character instead."
            (source-block-pos (save-mark-and-excursion
                                (agent-shell-markdown--next-visible-source-block)))
            (blockquote-pos (save-mark-and-excursion
-                            (agent-shell-markdown--next-visible-blockquote)))
+                             (agent-shell-markdown--next-visible-blockquote)))
            (table-pos (save-mark-and-excursion
                         (agent-shell-markdown--search-visible
                          :property 'agent-shell-markdown-table-cell-start)))
@@ -6862,10 +6859,10 @@ pressed, insert the character instead."
    ((and (agent-shell--editing-list-at-prompt-p)
          (not (string-empty-p
                (map-elt (agent-shell--with-live-input-narrowed
-                          (agent-shell-list-edit--at-item))
+                         (agent-shell-list-edit--at-item))
                         :indent ""))))
     (agent-shell--with-live-input-narrowed
-      (agent-shell-list-edit-dedent-line)))
+     (agent-shell-list-edit-dedent-line)))
    ;; Check if at prompt and inserting a character
    ;; (Ignore special keys like TAB/Shift-TAB).
    ((agent-shell--typing-at-prompt-p)
@@ -6896,7 +6893,7 @@ pressed, insert the character instead."
             (save-mark-and-excursion
               (agent-shell-markdown--previous-visible-source-block)))
            (blockquote-pos (save-mark-and-excursion
-                            (agent-shell-markdown--previous-visible-blockquote)))
+                             (agent-shell-markdown--previous-visible-blockquote)))
            (table-pos (save-mark-and-excursion
                         (agent-shell-markdown--search-visible
                          :property 'agent-shell-markdown-table-cell-start
@@ -7373,14 +7370,14 @@ keeps entries fresh."
                                 "")
                               (if (> (map-elt header-model :more-config-option-count 0) 0)
                                   (concat " " (propertize (format "(+%d)" (map-elt header-model :more-config-option-count))
-                                                            'font-lock-face 'shadow
-                                                            'help-echo "Open more session options"
-                                                            'mouse-face 'mode-line-highlight
-                                                            'local-map (let ((map (make-sparse-keymap)))
-                                                                         (define-key map [header-line down-mouse-1] #'ignore)
-                                                                         (define-key map [header-line mouse-1]
-                                                                                     (agent-shell--mode-line-more-menu))
-                                                                         map)))
+                                                          'font-lock-face 'shadow
+                                                          'help-echo "Open more session options"
+                                                          'mouse-face 'mode-line-highlight
+                                                          'local-map (let ((map (make-sparse-keymap)))
+                                                                       (define-key map [header-line down-mouse-1] #'ignore)
+                                                                       (define-key map [header-line mouse-1]
+                                                                                   (agent-shell--mode-line-more-menu))
+                                                                       map)))
                                 "")
                               (propertize (map-elt header-model :project-name) 'font-lock-face 'agent-shell-session-directory)
                               (if (map-elt header-model :session-id)
@@ -7587,7 +7584,7 @@ keeps entries fresh."
                                                            `((x . ,key-hints-x)
                                                              (y . ,key-hints-y)
                                                              (font-size . ,font-size)
-                                                           (font-family . ,font-family))))
+                                                             (font-family . ,font-family))))
                                       (first t))
                                   (dolist (hint key-hints)
                                     (when (map-elt hint :description)
@@ -8229,7 +8226,7 @@ reported in a warning above the prompt."
      :body "No :client-maker found"
      :create-new t)
     (agent-shell--finish-output :config shell-maker--config
-                               :success nil)
+                                :success nil)
     nil))
 
 (cl-defun agent-shell--initialize-subscriptions ()
@@ -8255,7 +8252,7 @@ reported in a warning above the prompt."
      :body "No :client found"
      :create-new t)
     (agent-shell--finish-output :config shell-maker--config
-                               :success nil)
+                                :success nil)
     nil))
 
 (cl-defun agent-shell--send-request (&key state client request buffer on-success on-failure sync)
@@ -8414,7 +8411,7 @@ Must provide ON-AUTHENTICATED (lambda ())."
      :body "No :authenticate-request-maker"
      :create-new t)
     (agent-shell--finish-output :config shell-maker--config
-                               :success nil)))
+                                :success nil)))
 
 (cl-defun agent-shell--set-session-config-option (&key config-id value on-success on-failure)
   "Set session config option CONFIG-ID to VALUE.
@@ -9467,14 +9464,14 @@ completes."
                     ;; marker unnarrowed, landing it after the live prompt.
                     (when (equal (map-elt state :last-entry-type) "user_message_chunk")
                       (agent-shell--with-buffer-narrowed-to (agent-shell--live-prompt-start)
-                        (shell-maker-insert-end-of-prompt-marker)
-                        (let ((inhibit-read-only t))
-                          (goto-char (point-max))
-                          (insert (propertize "\n\n"
-                                              'field 'output
-                                              'read-only t
-                                              'front-sticky '(read-only)
-                                              'rear-nonsticky '(field read-only)))))
+                                                            (shell-maker-insert-end-of-prompt-marker)
+                                                            (let ((inhibit-read-only t))
+                                                              (goto-char (point-max))
+                                                              (insert (propertize "\n\n"
+                                                                                  'field 'output
+                                                                                  'read-only t
+                                                                                  'front-sticky '(read-only)
+                                                                                  'rear-nonsticky '(field read-only)))))
                       (map-put! state :last-entry-type nil))))
               (map-put! state :active-requests saved-active-requests))
             ;; Replay renders history as a live turn would, so the last replayed
@@ -10501,20 +10498,20 @@ capability, since the `session/list' request would otherwise fail."
   "Expand truncated regions in PROMPT marked with `agent-shell-region-id'.
 Each marked span is replaced by its `agent-shell-region-text' value."
   (agent-shell-with-work-buffer
-    (insert prompt)
-    (goto-char (point-min))
-    (let (match)
-      (while (setq match (text-property-search-forward
-                          'agent-shell-region-id nil
-                          (lambda (_ val) val)))
-        (when-let* ((full-text (get-text-property
-                                (prop-match-beginning match)
-                                'agent-shell-region-text))
-                    (beg (prop-match-beginning match)))
-          (delete-region beg (prop-match-end match))
-          (goto-char beg)
-          (insert full-text))))
-    (buffer-string)))
+   (insert prompt)
+   (goto-char (point-min))
+   (let (match)
+     (while (setq match (text-property-search-forward
+                         'agent-shell-region-id nil
+                         (lambda (_ val) val)))
+       (when-let* ((full-text (get-text-property
+                               (prop-match-beginning match)
+                               'agent-shell-region-text))
+                   (beg (prop-match-beginning match)))
+         (delete-region beg (prop-match-end match))
+         (goto-char beg)
+         (insert full-text))))
+   (buffer-string)))
 
 (cl-defun agent-shell--prompt-content-blocks (prompt)
   "Return PROMPT as content blocks, showing whatever files it attaches.
@@ -10627,7 +10624,7 @@ reads the buffer's prompt capabilities."
                      ;; markup raw.
                      (agent-shell--render-deferred-markup)
                      (agent-shell--finish-output :config shell-maker--config
-                                                :success t)
+                                                 :success t)
                      (let ((data (list (cons :stop-reason (map-elt acp-response 'stopReason))
                                        (cons :usage (map-elt (agent-shell--state) :usage))
                                        (cons :meta (map-elt acp-response '_meta)))))
@@ -11799,8 +11796,8 @@ See `agent-shell--jump-to-latest-pending-prompt'."
   (with-current-buffer (map-elt state :buffer)
     (agent-shell--jump-to-latest-pending-prompt))
   (when-let* ((viewport-buffer (agent-shell-viewport--buffer
-                               :shell-buffer (map-elt state :buffer)
-                               :existing-only t)))
+                                :shell-buffer (map-elt state :buffer)
+                                :existing-only t)))
     (with-current-buffer viewport-buffer
       (agent-shell--jump-to-latest-pending-prompt))))
 
@@ -12522,12 +12519,12 @@ For example: clicking \"[Sonnet]\" shows a popup with all available models."
      (lambda (model)
        (define-key menu (vector (intern (concat "model-" (map-elt model :model-id))))
                    `(menu-item ,(map-elt model :name)
-                               (lambda () (interactive)
-                                 (with-current-buffer ,shell-buffer
-                                   (agent-shell--config-option-set-model-id
-                                    :model-id ,(map-elt model :model-id))))
-                               :button (:toggle . ,(equal (map-elt model :model-id)
-                                                          (agent-shell--current-model-id (agent-shell--state)))))))
+                     (lambda () (interactive)
+                       (with-current-buffer ,shell-buffer
+                         (agent-shell--config-option-set-model-id
+                          :model-id ,(map-elt model :model-id))))
+                     :button (:toggle . ,(equal (map-elt model :model-id)
+                                                (agent-shell--current-model-id (agent-shell--state)))))))
      (reverse (agent-shell--get-available-models (agent-shell--state))))
     menu))
 
@@ -12541,12 +12538,12 @@ For example: clicking \"[Accept Edits]\" shows a popup with all available modes.
      (lambda (mode)
        (define-key menu (vector (intern (concat "mode-" (map-elt mode :id))))
                    `(menu-item ,(map-elt mode :name)
-                               (lambda () (interactive)
-                                 (with-current-buffer ,shell-buffer
-                                   (agent-shell--config-option-set-mode-id
-                                    :mode-id ,(map-elt mode :id))))
-                               :button (:toggle . ,(equal (map-elt mode :id)
-                                                          (agent-shell--current-mode-id (agent-shell--state)))))))
+                     (lambda () (interactive)
+                       (with-current-buffer ,shell-buffer
+                         (agent-shell--config-option-set-mode-id
+                          :mode-id ,(map-elt mode :id))))
+                     :button (:toggle . ,(equal (map-elt mode :id)
+                                                (agent-shell--current-mode-id (agent-shell--state)))))))
      (reverse (agent-shell--get-available-modes (agent-shell--state))))
     menu))
 
@@ -12562,11 +12559,11 @@ popup."
      (lambda (value)
        (define-key menu (vector (intern (concat "thought-level-" (map-elt value :value))))
                    `(menu-item ,(map-elt value :name)
-                               (lambda () (interactive)
-                                 (with-current-buffer ,shell-buffer
-                                   (agent-shell--config-option-set-thought-level-id
-                                    :thought-level-id ,(map-elt value :value))))
-                               :button (:toggle . ,(equal (map-elt value :value) current-id)))))
+                     (lambda () (interactive)
+                       (with-current-buffer ,shell-buffer
+                         (agent-shell--config-option-set-thought-level-id
+                          :thought-level-id ,(map-elt value :value))))
+                     :button (:toggle . ,(equal (map-elt value :value) current-id)))))
      (reverse (agent-shell--get-available-thought-levels (agent-shell--state))))
     menu))
 
@@ -12581,13 +12578,13 @@ Ultrafast, with its current value checked."
      (lambda (choice)
        (define-key menu (vector (intern (concat "value-" (map-elt (cdr choice) :value))))
                    `(menu-item ,(car choice)
-                               (lambda () (interactive)
-                                 (with-current-buffer ,shell-buffer
-                                   (agent-shell--set-session-config-option
-                                    :config-id ,(map-elt option :id)
-                                    :value ,(map-elt (cdr choice) :value))))
-                               :button (:toggle . ,(equal (map-elt (cdr choice) :value)
-                                                          (map-elt option :current-value))))))
+                     (lambda () (interactive)
+                       (with-current-buffer ,shell-buffer
+                         (agent-shell--set-session-config-option
+                          :config-id ,(map-elt option :id)
+                          :value ,(map-elt (cdr choice) :value))))
+                     :button (:toggle . ,(equal (map-elt (cdr choice) :value)
+                                                (map-elt option :current-value))))))
      (reverse (agent-shell--config-option-value-choices option)))
     menu))
 
@@ -12603,7 +12600,7 @@ for example \"Speed (Ultrafast)\"."
                                       (map-elt option :name)
                                       (agent-shell--config-option-value-name
                                        option (map-elt option :current-value)))
-                             ,(agent-shell--mode-line-config-option-menu option))))
+                   ,(agent-shell--mode-line-config-option-menu option))))
    (reverse (agent-shell--more-config-options (agent-shell--state))))
   menu)
 
@@ -13076,7 +13073,7 @@ Example output:
 Called with no arguments, should return a string path or nil to disable.
 When nil, transcript saving is disabled."
   :type '(choice (const :tag "Disabled" nil)
-                 (function :tag "Custom function"))
+          (function :tag "Custom function"))
   :group 'agent-shell)
 
 (defun agent-shell--default-transcript-file-path ()

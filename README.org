@@ -42,7 +42,6 @@ Works with 26 agents today, and any other that speaks ACP:
 - [[https://kiro.dev][Kiro CLI]]
 - [[https://github.com/mistralai/mistral-vibe][Mistral Vibe]]
 - [[https://github.com/can1357/oh-my-pi][Oh My Pi]]
-- [[https://openclaw.ai][OpenClaw]]
 - [[https://opencode.ai][OpenCode]]
 - [[https://github.com/svkozak/pi-acp][Pi]]
 - [[https://qoder.com][Qoder CLI]]
@@ -349,19 +348,6 @@ agy acp --login
 #+end_src
 
 See https://antigravity.google/docs/ide/extensions/acp for details.
-
-*** OpenClaw
-
-For OpenClaw, install with:
-
-#+begin_src bash
-curl -fsSL https://openclaw.ai/install.sh | bash
-#+end_src
-
-The =openclaw acp= bridge requires a running gateway.  Start one with
-=openclaw gateway start= (verify with =openclaw gateway status=).
-
-See https://docs.openclaw.ai/start/getting-started for details.
 
 *** OpenCode + local ollama models
 
@@ -1323,9 +1309,6 @@ always go to Evil modes if you need to with ~C-z~).
 | agent-shell-openai-default-config-options        | Default Codex config options, applied at session start.                         |
 | agent-shell-openai-default-model-id              | Default Codex model ID.                                                         |
 | agent-shell-openai-default-session-mode-id       | Default Codex session mode ID.                                                  |
-| agent-shell-openclaw-acp-command                 | Command and parameters for the OpenClaw ACP bridge.                             |
-| agent-shell-openclaw-default-model-id            | Default OpenClaw model ID.                                                      |
-| agent-shell-openclaw-environment                 | Environment variables for the OpenClaw client.                                  |
 | agent-shell-opencode-acp-command                 | Command and parameters for the OpenCode client.                                 |
 | agent-shell-opencode-authentication              | Configuration for OpenCode authentication.                                      |
 | agent-shell-opencode-default-config-options      | Default OpenCode config options, applied at session start.                      |
@@ -1514,7 +1497,6 @@ always go to Evil modes if you need to with ~C-z~).
 |                                                       | agent-shell-omp-start                                   | Start an interactive Oh My Pi (omp) agent shell.                               |
 |                                                       | agent-shell-open-transcript                             | Open the transcript file for the current `agent-shell' buffer.                 |
 |                                                       | agent-shell-openai-start-codex                          | Start an interactive Codex agent shell.                                        |
-|                                                       | agent-shell-openclaw-start-agent                        | Start an interactive OpenClaw agent shell.                                     |
 |                                                       | agent-shell-opencode-start-agent                        | Start an interactive OpenCode agent shell.                                     |
 | C-c C-o                                               | agent-shell-other-buffer                                | Switch to other associated buffer (viewport vs shell).                         |
 |                                                       | agent-shell-pi-start-agent                              | Start an interactive Pi coding agent shell.                                    |
